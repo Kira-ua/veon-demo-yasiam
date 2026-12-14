@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Programs from "../components/Programs.astro";
+import Locations from "../components/Locations.astro";
+import Pricing from "../components/Pricing.astro";
+import About from "../components/About.astro";
+import Activities from "../components/Activities.astro";
+import Life from "../components/Life.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/site.css";
+import { LOCATIONS, TELEGRAM, INSTAGRAM, FACEBOOK } from "../data/site";
+
+const title = "Приватний садочок «Я Сям» в Ужгороді: ясла, садок, 0 клас";
+const description = "Три приватні садочки «Я Сям» в Ужгороді: ясла з 1,5 року, садок повного дня 9:00–18:00, міні садок і 0 клас з англійською. Ціни, адреси, телефон.";
+const tel = "+380995585577";
+const streets: Record<string, string> = { petefi: "площа Петефі, 28", bohomoltsia: "вулиця Богомольця, 20", korytnianska: "вулиця Коритнянська, 8А" };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Preschool",
+      "@id": "#org",
+      name: "Я Сям",
+      legalName: "ТОВ «ПЗДО «Я СЯМ»",
+      telephone: tel,
+      areaServed: "Ужгород",
+      sameAs: [INSTAGRAM, FACEBOOK, TELEGRAM],
+    },
+    ...LOCATIONS.map((l) => ({
+      "@type": "ChildCare",
+      name: `Я Сям, ${l.street}`,
+      parentOrganization: { "@id": "#org" },
+      telephone: tel,
+      address: { "@type": "PostalAddress", streetAddress: streets[l.id], addressLocality: "Ужгород", addressCountry: "UA" },
+      description: l.id === "petefi" ? "Садок 9:00–18:00; міні садок 9:00–13:00" : "Садок 9:00–18:00",
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SEO-R003,S-R102" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Programs />
+  <Locations />
+  <Pricing />
+  <About />
+  <Activities />
+  <Life />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

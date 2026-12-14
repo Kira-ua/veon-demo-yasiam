@@ -1,0 +1,62 @@
+---
+import FutureLink from "./FutureLink.astro";
+import LocMark from "./LocMark.astro";
+import Icon from "./Icon.astro";
+import { PROGRAMS, NOTE, TELEGRAM, locById } from "../data/site";
+const order = ["yasla", "mini", "povnyi", "nulovyi"] as const;
+const progs = order.map((id) => PROGRAMS.find((p) => p.id === id)!);
+const rows = ["Години і вік", "Харчування", "Де", "Що входить", ""];
+---
+<section id="programy" class="section programs" data-rec="R-004" aria-labelledby="programy-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="programy-title" class="section-title">Програми: ясла, міні садок, повний день і 0 клас</h2>
+    </div>
+
+    <div class="seg" role="group" aria-label="Оберіть програму" data-switch="prog">
+      {progs.map((p, i) => (
+        <button type="button" class="seg__btn" aria-pressed={i === 0 ? "true" : "false"} data-switch-btn={p.id} aria-controls={`prog-${p.id}`}>{p.short}</button>
+      ))}
+    </div>
+
+    <div class="compare" data-switch-area="prog">
+      <div class="compare__labels" aria-hidden="true">
+        <span></span>
+        {rows.map((r) => <span>{r}</span>)}
+      </div>
+      {progs.map((p, i) => (
+        <article class:list={["compare__col", { "is-active": i === 0 }]} id={`prog-${p.id}`} data-switch-panel={p.id} aria-labelledby={`prog-${p.id}-title`}>
+          <h3 id={`prog-${p.id}-title`} class="compare__name">{p.name}</h3>
+          <div class="compare__cell compare__cell--fig">
+            <span class="compare__label">Години і вік</span>
+            <span class="compare__fig">{p.figure}</span>
+            <span class="compare__fig-note">{p.figureNote}</span>
+          </div>
+          <div class="compare__cell">
+            <span class="compare__label">Харчування</span>
+            <span>{p.meals} харчування</span>
+          </div>
+          <div class="compare__cell">
+            <span class="compare__label">Де</span>
+            <ul class="compare__where">
+              {p.where.map((id) => {
+                const l = locById(id);
+                return <li><a href={`#loc-${id}`}><LocMark id={id} size="s" />{l.short}</a></li>;
+              })}
+            </ul>
+          </div>
+          <div class="compare__cell">
+            <span class="compare__label">Що входить</span>
+            <ul class="compare__items">
+              {p.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
+          <div class="compare__cell compare__cell--act">
+            <a class="btn btn--secondary" href={TELEGRAM} target="_blank" rel="noopener"><Icon name="telegram" /><span>Запитати про місце</span></a>
+            <FutureLink note={NOTE} class="future">Детальніше про програму</FutureLink>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

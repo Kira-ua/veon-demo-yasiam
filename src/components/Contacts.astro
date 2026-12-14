@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import LocMark from "./LocMark.astro";
+import { LOCATIONS, PHONE_DISPLAY, PHONE_HREF, TELEGRAM, INSTAGRAM, FACEBOOK } from "../data/site";
+---
+<section id="kontakty" class="contacts" data-rec="R-006,R-007,S-R101" aria-labelledby="kontakty-title">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2 id="kontakty-title" class="section-title">Контакти</h2>
+      <a class="contacts__phone" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+      <p class="contacts__hint">Напишіть вік дитини і зручну адресу, так відповімо швидше.</p>
+      <div class="contacts__btns">
+        <a class="btn btn--primary" href={TELEGRAM} target="_blank" rel="noopener"><Icon name="telegram" /><span>Написати в Telegram</span></a>
+        <a class="btn btn--secondary" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Instagram</span></a>
+        <a class="btn btn--secondary" href={FACEBOOK} target="_blank" rel="noopener"><Icon name="facebook" /><span>Facebook</span></a>
+      </div>
+    </div>
+    <ul class="contacts__places" aria-label="Адреси садочків">
+      {LOCATIONS.map((l) => (
+        <li>
+          <LocMark id={l.id} ring />
+          <div>
+            <p class="contacts__street">м. Ужгород, {l.street}</p>
+            <p class="contacts__hours">{l.hours.map((h) => `${h.label} ${h.value}`).join("; ")}</p>
+          </div>
+          <a class="text-link" href={l.map} target="_blank" rel="noopener"><Icon name="route" /><span>Маршрут</span></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import { Picture } from "astro:assets";
+import petefi from "../assets/photos/loc-petefi.jpg";
+import bohomoltsia from "../assets/photos/loc-bohomoltsia.jpg";
+import korytnianska from "../assets/photos/loc-korytnianska.jpg";
+import FutureLink from "./FutureLink.astro";
+import Stroke from "./Stroke.astro";
+import Icon from "./Icon.astro";
+import { LOCATIONS, NOTE, PHONE_HREF, progById } from "../data/site";
+const photos = {
+  petefi: { src: petefi, alt: "Будинок на площі Петефі, 28: жовтий фасад за квітучим каштаном" },
+  bohomoltsia: { src: bohomoltsia, alt: "Двоповерхова будівля садочка на вулиці Богомольця, 20 з вивіскою «Я Сям» і огородженим подвір'ям" },
+  korytnianska: { src: korytnianska, alt: "Будівля на вулиці Коритнянській, 8А з вивісками «Я Сям, садок» і «myschool, школа»" },
+} as const;
+---
+<section id="lokatsii" class="section places" data-rec="R-004" aria-labelledby="lokatsii-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2 id="lokatsii-title" class="section-title">Три адреси в Ужгороді</h2>
+      <p class="section-lead">Власні майданчики та кухня в кожному садочку.</p>
+    </div>
+    <ol class="places__list">
+      {LOCATIONS.map((l, i) => (
+        <li class="place" id={`loc-${l.id}`} style={`--loc: var(--color-loc-${l.id})`}>
+          <div class="place__head">
+            <h3 class="place__title"><span class="place__prefix">{l.street.replace(l.short, "").trim()}</span> {l.short}</h3>
+            <Stroke id={l.id} variant={(i + 1) as 1 | 2 | 3} />
+          </div>
+          <figure class="place__photo">
+            <Picture src={photos[l.id].src} formats={["avif", "webp"]} fallbackFormat="jpg" widths={[400, 640, 960]} sizes="(min-width: 60rem) 400px, 100vw" alt={photos[l.id].alt} loading="lazy" decoding="async" />
+          </figure>
+          <div class="place__facts">
+            <dl class="place__hours">
+              {l.hours.map((h) => <div><dt>{h.label}</dt><dd>{h.value}</dd></div>)}
+            </dl>
+            <p class="place__progs"><span class="muted">Тут:</span> {l.programs.map((id) => progById(id).short.toLowerCase()).join(", ")}</p>
+            <div class="place__actions">
+              <a class="btn btn--secondary" href={l.map} target="_blank" rel="noopener"><Icon name="route" /><span>Маршрут</span></a>
+              <a class="btn btn--primary" href={PHONE_HREF}><Icon name="phone" /><span>Зателефонувати</span></a>
+            </div>
+            <FutureLink note={NOTE} class="future">Сторінка локації</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

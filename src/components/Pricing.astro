@@ -1,0 +1,59 @@
+---
+import Icon from "./Icon.astro";
+import LocMark from "./LocMark.astro";
+import { TARIFFS, DISCOUNTS, TELEGRAM } from "../data/site";
+---
+<section id="vartist" class="section pricing" data-rec="R-005,S-R103,SEO-R004" aria-labelledby="vartist-title">
+  <div class="container pricing__grid">
+    <div class="pricing__head">
+      <h2 id="vartist-title" class="section-title">Вартість і знижки</h2>
+      <p class="hand-quote">час разом = довіра, а довіра = приємні умови</p>
+      <p class="pricing__intro">Ми цінуємо довготривалі стосунки, тому чим довше ви з нами, тим вигідніші умови отримує ваша родина.</p>
+      <a class="btn btn--primary" href={TELEGRAM} target="_blank" rel="noopener"><Icon name="telegram" /><span>Уточнити вартість</span></a>
+    </div>
+
+    <div class="pricing__body">
+      <div class="seg seg--addr" role="group" aria-label="Оберіть адресу" data-switch="price">
+        <button type="button" class="seg__btn" aria-pressed="true" data-switch-btn="bohomoltsia" data-switch-value="a"><LocMark id="bohomoltsia" size="s" />Богомольця</button>
+        <button type="button" class="seg__btn" aria-pressed="false" data-switch-btn="korytnianska" data-switch-value="a"><LocMark id="korytnianska" size="s" />Коритнянська</button>
+        <button type="button" class="seg__btn" aria-pressed="false" data-switch-btn="petefi" data-switch-value="b"><LocMark id="petefi" size="s" />Петефі</button>
+      </div>
+      <div class="price-table" data-switch-area="price" data-active="a">
+        <table>
+          <caption>Вартість на місяць, за прайсом садочка</caption>
+          <thead>
+            <tr>
+              <th scope="col">Тариф</th>
+              <th scope="col" class="col-a"><span class="price-table__loc"><LocMark id="bohomoltsia" size="s" /><LocMark id="korytnianska" size="s" /></span>Богомольця, 20 і Коритнянська, 8А</th>
+              <th scope="col" class="col-b"><span class="price-table__loc"><LocMark id="petefi" size="s" /></span>Петефі, 28</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TARIFFS.map((t) => (
+              <tr class:list={{ "is-friend": t.id === "friend" }}>
+                <th scope="row"><span class="price-table__name">{t.name}</span><span class="price-table__term">{t.term}</span></th>
+                <td class="col-a"><span class="num">{t.a}</span> грн</td>
+                <td class="col-b"><span class="num">{t.b}</span> грн</td>
+              </tr>
+            ))}
+            <tr class="price-table__extra">
+              <th scope="row"><span class="price-table__name">Ясельна група</span><span class="price-table__term">доплата до тарифу</span></th>
+              <td class="col-a"><span class="num">+2 000</span> грн</td>
+              <td class="col-b"><span class="num">+2 000</span> грн</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+    </div>
+
+    <div class="discounts">
+      <h3 class="discounts__title">Знижка −10 %</h3>
+      <ul>
+        {DISCOUNTS.map((d) => <li>{d}</li>)}
+      </ul>
+      <p class="muted">За підтвердними документами. Знижки не сумуються.</p>
+    </div>
+  </div>
+</section>

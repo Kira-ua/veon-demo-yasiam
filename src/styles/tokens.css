@@ -1,0 +1,128 @@
+/* Hallmark · shape: anatomy join+book (дія → програми → місця → ціни → люди → день → контакти) · genre: playful · theme: custom · job: join+book · idea: "Хоче, а не має: рукописний голос «Я Сям» поруч із батьківською табличкою фактів, три кольори логотипа — три адреси" · vibe: "тепло, ясно, по-сімейному, точно, без декору"
+ * paper: #FFFFFF · accent: #17301B (CTA), brand-field #8DC44E · display: Shantell Sans · body: Nata Sans · hero: H1 рукописом на всю ширину, під ним фото дітей біля вивіски і табличка трьох кольорових адрес з двома кнопками · nav: edge-aligned sticky bar (logo, 5 anchors, phone, Telegram); 390 — call + burger + bottom action bar · footer: colophon block (logo, legal line, contacts, future pages) · imagery: client photos · signature: three logo colours as three addresses, repeated from hero to route
+ * axes: white/handwritten/chromatic-green · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: hero density (H1 is fixed by concept at 10 words), so the fact panel puts programmes and actions before addresses to keep the action above 1280x800 */
+/* Hallmark · waive 7b · --color-bg #FFFFFF is listed in concept §5 Look as the brand ground · white ground kept for recognisability W-F013, logo colours read best on it */
+/* Hallmark · waive 23 · --color-accent #17301B equals the ink --color-text, the measured area is the H1 and body text · concept §5: CTA uses the ink colour, no separate accent hue */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+@font-face {
+  font-family: "Shantell Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/shantell-sans-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Shantell Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/shantell-sans-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Shantell Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("/fonts/shantell-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Nata Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/nata-sans-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Nata Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/nata-sans-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Nata Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/nata-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallbacks: less layout shift while the web fonts load. */
+@font-face { font-family: "Shantell Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 112%; ascent-override: 92%; descent-override: 26%; }
+@font-face { font-family: "Nata Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 98%; ascent-override: 98%; descent-override: 26%; }
+
+:root {
+  /* colour: roles from concept §8 «Дизайн-система для FULL» */
+  --color-bg: #FFFFFF;
+  --color-surface: #F2F6EA;
+  --color-field: #8DC44E;
+  --color-text: #17301B;
+  --color-muted: #4B5A4C;
+  --color-accent: #17301B;
+  --color-accent-hover: #2B4A2E;
+  --color-on-accent: #FFFFFF;
+  --color-accent-ink: var(--color-on-accent);
+  --color-highlight: #FFF1DC;
+  --color-loc-petefi: #E2231A;
+  --color-loc-bohomoltsia: #D9700A;
+  --color-loc-korytnianska: #5B9318;
+  --color-line: color-mix(in srgb, var(--color-text) 16%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--color-text) 34%, transparent);
+  --color-scrim: color-mix(in srgb, var(--color-text) 6%, transparent);
+
+  /* type */
+  --font-display: "Shantell Sans", "Shantell Fallback", system-ui, sans-serif;
+  --font-body: "Nata Sans", "Nata Fallback", system-ui, sans-serif;
+  --text-3xs: 0.75rem;
+  --text-2xs: 0.8125rem;
+  --text-btn-s: 0.9375rem;
+  --text-xs: 0.875rem;
+  --text-s: 1rem;
+  --text-m: 1.125rem;
+  --text-l: 1.5rem;
+  --text-xl: 2rem;
+  --text-section: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);
+  --text-display: clamp(2.375rem, 1.2rem + 4.6vw, 4.375rem);
+  --text-phone: clamp(1.5rem, 0.6rem + 4.4vw, 3.5rem);
+  --lh-display: 1.08;
+  --lh-text: 1.55;
+
+  /* space: 8px step */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 2.5rem;
+  --s-6: 3rem;
+  --s-8: 4rem;
+  --s-10: 5rem;
+  --section-y: clamp(4.5rem, 2.6rem + 5.6vw, 8rem);
+  --space: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
+  --container: 1200px;
+  --header-h: 72px;
+  --bar-h: 0px;
+
+  /* shape */
+  --radius: 8px;
+  --radius-pill: 999px;
+  --btn-h: 52px;
+  --tap: 44px;
+  --focus-ring: 3px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.6, 0, .3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur: 500ms;
+  --dur-mark: 700ms;
+}
+@media (max-width: 59.99rem) {
+  :root { --header-h: 64px; --dur-mark: 500ms; }
+}

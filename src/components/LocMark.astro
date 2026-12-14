@@ -1,0 +1,7 @@
+---
+// Colour key of an address (logo colours, concept «Signature»). Always paired with the address text.
+import type { LocId } from "../data/site";
+interface Props { id: LocId; size?: "s" | "m"; ring?: boolean; }
+const { id, size = "m", ring = false } = Astro.props;
+---
+<span class:list={["loc-mark", `loc-mark--${size}`, { "loc-mark--ring": ring }]} style={`--loc: var(--color-loc-${id})`} aria-hidden="true"></span>

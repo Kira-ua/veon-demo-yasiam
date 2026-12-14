@@ -1,0 +1,33 @@
+---
+import { Picture } from "astro:assets";
+import founders from "../assets/photos/founders.jpg";
+---
+<section id="pro-nas" class="section about" aria-labelledby="pro-nas-title">
+  <div class="container about__grid">
+    <figure class="about__photo">
+      <Picture src={founders} formats={["avif", "webp"]} fallbackFormat="jpg" widths={[400, 640, 900]} sizes="(min-width: 60rem) 460px, 100vw" alt="Неля та Ілля Голіни біля будівлі садочка" loading="lazy" decoding="async" />
+      <figcaption>Неля та Ілля Голіни, засновники</figcaption>
+    </figure>
+    <div class="about__text">
+      <h2 id="pro-nas-title" class="section-title">Про нас: Неля та Ілля Голіни</h2>
+      <p class="about__years">10 років разом з дітьми</p>
+      <blockquote class="about__quote">
+        <p class="about__lead">Ми створили «Я Сям», бо самі були батьками у пошуку:</p>
+        <ul class="hand-lines">
+          <li>простору без криків і примусу,</li>
+          <li>вихователів із серцем, а не за інструкцією,</li>
+          <li>середовища, де дитина не «має» — а хоче.</li>
+        </ul>
+      </blockquote>
+      <div class="care">
+        <h3 class="care__title">Хто поруч з дитиною</h3>
+        <dl class="care__list">
+          <div><dt>Відеоспостереження</dt><dd>24/7 у садку повного дня</dd></div>
+          <div><dt>Медична сестра та тьютори</dt><dd>у ясельній групі</dd></div>
+          <div><dt>Психологічний супровід</dt><dd>у міні садку</dd></div>
+          <div><dt>Спеціалісти</dt><dd>логопед, дефектолог, психолог</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

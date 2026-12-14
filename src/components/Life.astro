@@ -1,0 +1,37 @@
+---
+import { Picture } from "astro:assets";
+import m1 from "../assets/photos/media-1.jpg";
+import m2 from "../assets/photos/media-2.jpg";
+import m3 from "../assets/photos/media-3.jpg";
+import m4 from "../assets/photos/media-4.jpg";
+import m5 from "../assets/photos/media-5.jpg";
+import m6 from "../assets/photos/media-6.jpg";
+import Icon from "./Icon.astro";
+import { INSTAGRAM, FACEBOOK } from "../data/site";
+const photos = [
+  { src: m6, alt: "Вихователі сидять на килимі з малюками в ігровій кімнаті", shape: "big" },
+  { src: m1, alt: "Дві дівчинки за партами читають завдання", shape: "small" },
+  { src: m4, alt: "Усміхнена дівчинка на подвір'ї садочка", shape: "tall" },
+  { src: m5, alt: "Бірюзова гірка-тунель на майданчику садочка", shape: "small" },
+  { src: m2, alt: "Ігровий майданчик з гіркою і гойдалкою за білим парканом", shape: "wide" },
+  { src: m3, alt: "Купа нових іграшок на траві", shape: "wide" },
+];
+---
+<section id="zhyttia" class="section life" data-rec="R-007" aria-labelledby="zhyttia-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2 id="zhyttia-title" class="section-title">Життя садочка</h2>
+      <ul class="life__links">
+        <li><a class="text-link" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Більше в Instagram @ya.syam.uz</span></a></li>
+        <li><a class="text-link" href={FACEBOOK} target="_blank" rel="noopener"><Icon name="facebook" /><span>Facebook: рекомендують 96 % (46 відгуків)</span></a></li>
+      </ul>
+    </div>
+    <ul class="mosaic">
+      {photos.map((p, i) => (
+        <li class:list={["mosaic__item", `mosaic__item--${p.shape}`]} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <Picture src={p.src} formats={["avif", "webp"]} fallbackFormat="jpg" widths={p.shape === "small" ? [360, 600] : [480, 800, 1200]} sizes={p.shape === "small" ? "(min-width: 60rem) 300px, 50vw" : "(min-width: 60rem) 600px, 100vw"} alt={p.alt} loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+---
+import { Picture } from "astro:assets";
+import hero from "../assets/photos/hero.jpg";
+import Icon from "./Icon.astro";
+import LocMark from "./LocMark.astro";
+import Stroke from "./Stroke.astro";
+import { LOCATIONS, PROGRAMS, PHONE_HREF, TELEGRAM } from "../data/site";
+const order = ["yasla", "povnyi", "mini", "nulovyi"] as const;
+const progs = order.map((id) => PROGRAMS.find((p) => p.id === id)!);
+---
+<section id="top" class="hero" data-rec="R-001,SEO-R001" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <h1 id="hero-title" class="hero__title">Приватний садочок в Ужгороді, куди дитина хоче повертатися щодня</h1>
+
+    <div class="hero__panel">
+      <ul class="hero__programs" aria-label="Програми">
+        {progs.map((p) => (
+          <li>
+            <a href="#programy" data-prog-link={p.id}>
+              <span class="hero__prog-name">{p.short}</span>
+              <span class="hero__prog-fig">{p.figure}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={PHONE_HREF}><Icon name="phone" /><span>Зателефонувати</span></a>
+        <a class="btn btn--primary" href={TELEGRAM} target="_blank" rel="noopener"><Icon name="telegram" /><span>Написати в Telegram</span></a>
+      </div>
+      <ul class="hero__places" aria-label="Три адреси">
+        {LOCATIONS.map((l, i) => (
+          <li>
+            <a href={`#loc-${l.id}`} class="hero__place">
+              <LocMark id={l.id} />
+              <span class="hero__place-text">
+                <span class="hero__place-street">{l.street}</span>
+                <span class="hero__place-hours">{l.hours.map((h) => `${h.label.toLowerCase()} ${h.value}`).join(", ")}</span>
+              </span>
+              <Stroke id={l.id} variant={(i + 1) as 1 | 2 | 3} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <figure class="hero__photo">
+      <Picture
+        src={hero}
+        formats={["avif", "webp"]}
+        fallbackFormat="jpg"
+        widths={[480, 760, 1040, 1520]}
+        sizes="(min-width: 60rem) 700px, 100vw"
+        alt="Діти та вихователі біля входу в садочок під вивіскою «Я Сям»"
+        loading="eager"
+        fetchpriority="high"
+        data-rec="R-011"
+      />
+    </figure>
+  </div>
+</section>

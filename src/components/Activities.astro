@@ -1,0 +1,21 @@
+---
+import { ACTIVITIES } from "../data/site";
+---
+<section id="zaniattia" class="section activities" aria-labelledby="zaniattia-title">
+  <div class="container activities__grid">
+    <div class="activities__head">
+      <h2 id="zaniattia-title" class="section-title">Заняття і спеціалісти</h2>
+      <p class="section-lead">Гуртки, підготовка до школи, вихідні та фахівці.</p>
+    </div>
+    <div class="activities__list" data-acts>
+      {ACTIVITIES.map((g, i) => (
+        <details class="acts" open data-acts-group={i}>
+          <summary><h3 class="acts__title">{g.title}</h3></summary>
+          <ul>
+            {g.items.map((it) => <li>{it}</li>)}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

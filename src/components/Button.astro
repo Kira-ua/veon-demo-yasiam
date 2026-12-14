@@ -1,0 +1,10 @@
+---
+// One recognisable action button across the page (concept §5 «Кнопки»): primary ink, secondary outline.
+import Icon from "./Icon.astro";
+interface Props { href: string; icon?: "phone" | "telegram" | "instagram" | "facebook" | "route"; variant?: "primary" | "secondary" | "ghost"; external?: boolean; class?: string; rec?: string; label?: string; }
+const { href, icon, variant = "primary", external = false, class: cls, rec, label } = Astro.props;
+---
+<a class:list={["btn", `btn--${variant}`, cls]} href={href} data-rec={rec} aria-label={label} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
+  {icon && <Icon name={icon} />}
+  <span><slot /></span>
+</a>

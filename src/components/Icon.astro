@@ -1,0 +1,15 @@
+---
+// Functional line icons only (concept §5): 1.75px stroke, colour from currentColor.
+interface Props { name: "phone" | "telegram" | "instagram" | "facebook" | "route" | "menu" | "close" | "arrow"; size?: number; }
+const { name, size = 20 } = Astro.props;
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {name === "phone" && <path d="M5 4h3.2l1.6 4-2.1 1.3a11 11 0 0 0 7 7l1.3-2.1 4 1.6V19a1.9 1.9 0 0 1-2 1.9A16.5 16.5 0 0 1 3.1 6 1.9 1.9 0 0 1 5 4z" />}
+  {name === "telegram" && <path d="M21 4 3.5 10.8c-.8.3-.8 1.4 0 1.7l4.3 1.5 1.6 5.1c.2.7 1.1.9 1.6.4l2.4-2.3 4.3 3.2c.6.4 1.4.1 1.6-.6L22 5.2c.2-.8-.4-1.4-1-1.2zM7.8 14l9.7-6.5-7 7.5" />}
+  {name === "instagram" && <><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="4" /><path d="M17.3 6.7h.01" /></>}
+  {name === "facebook" && <path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.6-1.5H17V4.5a19 19 0 0 0-2.2-.1c-2.2 0-3.7 1.3-3.7 3.8v2.3H8.5v3h2.6V21" />}
+  {name === "route" && <><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>}
+  {name === "menu" && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {name === "close" && <path d="M6 6l12 12M18 6 6 18" />}
+  {name === "arrow" && <path d="M5 12h14M13 6l6 6-6 6" />}
+</svg>

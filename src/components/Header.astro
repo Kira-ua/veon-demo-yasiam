@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-yasiam.png";
+import Icon from "./Icon.astro";
+import { NAV, PHONE_DISPLAY, PHONE_HREF, TELEGRAM, INSTAGRAM, FACEBOOK } from "../data/site";
+---
+<header id="header" class="site-header" data-header>
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#top" aria-label="Я Сям, на початок сторінки">
+      <Image src={logo} alt="Я Сям" width={146} height={44} widths={[146, 292]} sizes="146px" loading="eager" format="webp" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки" data-rec="R-002">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+      <a class="btn btn--primary btn--compact" href={TELEGRAM} target="_blank" rel="noopener"><Icon name="telegram" /><span>Написати в Telegram</span></a>
+    </div>
+    <div class="site-header__mobile" data-rec="R-003">
+      <a class="icon-btn" href={PHONE_HREF} aria-label={`Зателефонувати: ${PHONE_DISPLAY}`}><Icon name="phone" size={22} /></a>
+      <button class="icon-btn icon-btn--menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle aria-label="Меню"><span class="i-open"><Icon name="menu" size={22} /></span><span class="i-close"><Icon name="close" size={22} /></span></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" data-menu>
+    <div class="container menu__inner">
+      <nav aria-label="Меню">
+        <ul class="menu__list">
+          {NAV.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="menu__channels" aria-label="Зв'язатися">
+        <li><a class="btn btn--primary" href={PHONE_HREF}><Icon name="phone" /><span>Зателефонувати</span></a></li>
+        <li><a class="btn btn--primary" href={TELEGRAM} target="_blank" rel="noopener"><Icon name="telegram" /><span>Написати в Telegram</span></a></li>
+        <li><a class="btn btn--secondary" href={INSTAGRAM} target="_blank" rel="noopener"><Icon name="instagram" /><span>Instagram</span></a></li>
+        <li><a class="btn btn--secondary" href={FACEBOOK} target="_blank" rel="noopener"><Icon name="facebook" /><span>Facebook</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
